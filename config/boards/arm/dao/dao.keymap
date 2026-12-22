@@ -12,6 +12,7 @@
 #define LWR 1
 #define RSE 2
 #define ADJ 3
+#define APPS 4
 
 &lt { quick_tap_ms = <200>; };
 &mt { quick_tap_ms = <200>; };
@@ -24,6 +25,16 @@
 };
 
 / {
+        behaviors {
+                apps_thumb: apps_thumb {
+                        compatible = "zmk,behavior-hold-tap";
+                        #binding-cells = <2>;
+                        flavor = "hold-preferred";
+                        tapping-term-ms = <200>;
+                        bindings = <&mo>, <&kp>;
+                };
+        };
+
         keymap {
                 compatible = "zmk,keymap";
 
@@ -32,7 +43,7 @@
           &mt LGUI ESC      &kp Q   &kp W   &kp E         &kp R             &kp T         &kp Y         &kp U            &kp I         &kp O     &kp P      &mt RGUI BSPC
           &mt LCTRL TAB     &kp A   &kp S   &kp D         &kp F             &kp G         &kp H         &kp J            &kp K         &kp L     &kp SEMI   &mt RCTRL RET
           &mt LALT MINUS    &kp Z   &kp X   &kp C         &kp V             &kp B         &kp N         &kp M            &kp COMMA     &kp DOT   &kp FSLH   &mt RALT BSLH
-                                            &lt RSE LBKT  &mt LSHFT GRAVE   &lt LWR SPACE &lt LWR SPACE &mt RSHFT SQT     &lt RSE RBKT
+                                            &lt RSE LBKT  &mt LSHFT GRAVE   &lt LWR SPACE &lt LWR SPACE &apps_thumb APPS SQT     &lt RSE RBKT
                         >;
                 };
                 lower_layer {
@@ -58,6 +69,14 @@
  &bt BT_CLR    &bt BT_SEL 0   &bt BT_SEL 1   &bt BT_SEL 2   &bt BT_SEL 3   &bt BT_SEL 4   &bt BT_SEL 4   &bt BT_SEL 3   &bt BT_SEL 2   &bt BT_SEL 1   &bt BT_SEL 0   &bt BT_CLR
  &sys_reset        &none          &none          &none          &none          &none          &none          &none          &none          &none          &none          &sys_reset
                                              &trans         &none          &trans         &trans         &none          &trans
+                        >;
+                };
+                apps_layer {
+                        bindings = <
+                          &trans   &trans   &trans   &trans   &trans   &kp F18  &trans   &trans   &trans   &kp LG(LC(LA(LS(O))))   &trans   &trans
+                          &trans   &trans   &kp F14  &kp F16  &kp F19  &kp LG(LC(LA(LS(G))))  &trans   &trans   &kp F15  &kp LG(LC(LA(LS(L))))  &trans   &trans
+                          &trans   &trans   &kp F13  &kp F20  &trans   &trans   &trans   &kp F17  &trans   &trans   &trans   &trans
+                          &trans   &trans   &trans   &trans   &trans   &trans
                         >;
                 };
         };
