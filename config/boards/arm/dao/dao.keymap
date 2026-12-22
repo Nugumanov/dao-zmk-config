@@ -73,9 +73,9 @@
                 };
                 apps_layer {
                         bindings = <
-                          &trans   &trans   &trans   &trans   &trans   &kp F18  &trans   &trans   &trans   &kp LG(LC(LA(LS(O))))   &trans   &trans
-                          &trans   &trans   &kp F14  &kp F16  &kp F19  &kp LG(LC(LA(LS(G))))  &trans   &trans   &kp F15  &kp LG(LC(LA(LS(L))))  &trans   &trans
-                          &trans   &trans   &kp F13  &kp F20  &trans   &trans   &trans   &kp F17  &trans   &trans   &trans   &trans
+                          &trans   &trans   &trans   &trans   &trans   &kp LG(LC(LA(LS(T))))  &trans   &trans   &trans   &kp LG(LC(LA(LS(O))))   &trans   &trans
+                          &trans   &trans   &kp LG(LC(LA(LS(S))))  &kp LG(LC(LA(LS(D))))  &kp LG(LC(LA(LS(F))))  &kp LG(LC(LA(LS(G))))  &trans   &trans   &kp LG(LC(LA(LS(K))))  &kp LG(LC(LA(LS(L))))  &trans   &trans
+                          &trans   &trans   &kp LG(LC(LA(LS(X))))  &kp LG(LC(LA(LS(C))))  &trans   &trans   &trans   &kp LG(LC(LA(LS(M))))  &trans   &trans   &trans   &trans
                           &trans   &trans   &trans   &trans   &trans   &trans
                         >;
                 };
